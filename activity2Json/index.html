@@ -5,24 +5,208 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terraria Bosses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Creepster&family=Nosifer&family=Butcherman&family=Lilita+One&family=Eater&family=Uncial+Antiqua&family=Rubik+Wet+Paint&family=Playball&family=Orbitron:wght@700&family=Black+Ops+One&family=Audiowide&family=Henny+Penny&family=Rye&family=Pirata+One&family=Cinzel+Decorative:wght@700&family=UnifrakturCook:wght@700&family=Metal+Mania&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <style>
-    body {
-      background-color: #141a47;
+    /*
+      Palette: near-black plum base with crimson and ember light, amber as the single UI accent.
+      The backdrop stays dark and neutral so each boss card's own color is the loudest thing on the page.
+    */
+    :root {
+      --base: #120a1c;
+      --base-deep: #07040c;
+      --sun: #ffb02e;
+      --ember: #ff6b35;
+      --dusk: #6a4fb8;
     }
 
-    .logo img {
-      max-width: 100%;
-      height: 140px;
-      object-fit: contain;
+    html { scroll-behavior: smooth; }
+
+    body::before { /* faint fixed glows so the dark page isn't flat */
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(166, 32, 42, .18), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(106, 79, 184, .16), transparent 70%);
     }
+
+    body {
+      background: var(--base);
+      color: #f4f1ff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 92svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #05030a;
+    }
+
+    /* Parallax layers: scripted at the bottom of the page, each moves at its own speed */
+    .hero-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 135%; /* extra height so the layer never runs out while it shifts */
+      z-index: -3;
+      /* Optional: add your own art at assets/images/hero-bg.jpg and it layers over the sky. */
+      background:
+        url("assets/images/hero-bg.jpg") center / cover no-repeat,
+        radial-gradient(ellipse 70% 30% at 50% 74%, rgba(255, 90, 40, .5), transparent 70%),
+        linear-gradient(180deg, #05030a 0%, #14081c 40%, #3d0f26 75%, #7a1d1d 100%);
+    }
+
+    .hero-bg, .moon, .embers, .hills-back, .hero-content { will-change: transform; }
+
+    .hero::before { /* keeps the text readable over any background image */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(5, 3, 10, .65), transparent 70%);
+      z-index: -1;
+    }
+
+    .moon { /* blood moon, low on the left */
+      position: absolute;
+      top: 14%;
+      left: 7%;
+      width: clamp(90px, 16vw, 210px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, #ffd9b0 0%, #ff7a4d 42%, #b3262e 78%, #6e1022 100%);
+      box-shadow: 0 0 70px 24px rgba(255, 80, 60, .35), 0 0 200px 80px rgba(166, 32, 42, .3);
+      z-index: -1;
+    }
+
+    .embers { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+    .ember {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 50%;
+      background: #ffa43c;
+      box-shadow: 0 0 8px 2px rgba(255, 140, 50, .7);
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: .9; }
+      100% { transform: translate(var(--drift, 30px), -105vh); opacity: 0; }
+    }
+
+    .hero-content { padding: 4rem 1.25rem 8rem; max-width: 780px; }
+
+    .hero .logo img {
+      width: min(420px, 78vw);
+      height: auto;
+      max-width: 100%;
+      filter: drop-shadow(0 6px 0 rgba(13, 18, 51, .6)) drop-shadow(0 0 30px rgba(255, 176, 46, .45));
+    }
+
+    .hero h2 {
+      font-family: "Pixelify Sans", "Courier New", monospace;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 6.5vw, 4rem);
+      line-height: 1.05;
+      margin: 1.5rem 0 .5rem;
+      color: #fff;
+      text-shadow: 0 4px 0 var(--base-deep), 0 0 40px rgba(255, 107, 53, .6);
+    }
+
+    .hero .tagline {
+      font-family: "Pixelify Sans", monospace;
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      color: var(--sun);
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 0 var(--base-deep);
+    }
+
+    .hero .desc {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #e9e4ff;
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+      text-shadow: 0 2px 8px rgba(8, 11, 36, .9);
+    }
+
+    .cta {
+      display: inline-block;
+      font-family: "Pixelify Sans", monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--base-deep);
+      background: var(--sun);
+      border: 3px solid var(--base-deep);
+      box-shadow: 0 6px 0 #b86a00, 0 0 30px rgba(255, 176, 46, .6);
+      padding: .7rem 1.8rem;
+      text-decoration: none;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .cta:hover { color: var(--base-deep); transform: translateY(2px); box-shadow: 0 4px 0 #b86a00, 0 0 36px rgba(255, 176, 46, .8); }
+    .cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+    .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(90px, 18vw, 220px); z-index: -1; }
+
+    /* ---------- BOSS CARDS ---------- */
+    #parent { padding-top: 1rem; }
 
     .card {
+      --glow: color-mix(in srgb, var(--border) 55%, transparent);
+      position: relative;
+      overflow: hidden;
       min-height: 100px;
-      border: 2px solid #2a3480;
-      color: white;
+      color: #fff;
       text-align: center;
+      border: 3px solid var(--border);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--color) 28%, transparent), transparent 55%),
+        linear-gradient(165deg, color-mix(in srgb, var(--bg) 75%, #fff) 0%, var(--bg) 50%, color-mix(in srgb, var(--bg) 60%, #000) 100%);
+      box-shadow:
+        0 6px 0 color-mix(in srgb, var(--border) 45%, #000),
+        0 0 26px var(--glow),
+        inset 0 0 0 2px rgba(255, 255, 255, .06),
+        inset 0 0 50px rgba(0, 0, 0, .35);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow:
+        0 12px 0 color-mix(in srgb, var(--border) 45%, #000),
+        0 0 48px var(--glow),
+        0 0 90px var(--glow),
+        inset 0 0 0 2px rgba(255, 255, 255, .1),
+        inset 0 0 50px rgba(0, 0, 0, .3);
+    }
+
+    .card > * { position: relative; z-index: 1; }
+
+    .boss-num { /* big watermark number in the boss's own typeface */
+      position: absolute;
+      top: -.15em;
+      right: .1em;
+      z-index: 0;
+      font-size: 6.5rem;
+      line-height: 1;
+      color: var(--color);
+      opacity: .14;
+      pointer-events: none;
+      user-select: none;
     }
 
     .card img {
@@ -32,29 +216,78 @@
       flex-shrink: 0;
       padding: 12px;
       margin-bottom: 12px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .4)) drop-shadow(0 0 18px var(--glow));
     }
 
     .card h5 {
-      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      font-weight: 400; /* the display faces are already heavy */
+      line-height: 1.1;
+      margin-bottom: 14px;
+      color: var(--color);
+      text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 0 22px var(--glow);
+    }
+
+    .card .badge {
+      font-family: "Pixelify Sans", monospace;
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .45em .9em;
+      border-radius: 4px;
+      background-color: var(--color);
+      color: var(--bg);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+    }
+
+    .card .info {
+      width: 100%;
+      margin-top: .25rem;
+      padding: .85rem 1rem;
+      text-align: left;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .3);
+      border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    }
+
+    .card .info strong { color: var(--color); }
+    .card .info ul li::before { content: "\2726  "; color: var(--color); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ember { animation: none; display: none; }
+      .card, .cta { transition: none; }
+      .card:hover { transform: none; }
     }
   </style>
 </head>
 
 <body>
-  <div class="container-fluid p-3">
 
-    <div class="row">
-      <div class="col-12 p-1 logo text-center">
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="embers" id="embers" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="logo">
         <img src="assets/images/terraria-logo.webp" class="img-fluid" alt="Terraria">
       </div>
+      <h2>Terraria Boss Progression</h2>
+      <p class="tagline">From King Slime all the way to Moon Lord</p>
+      <p class="desc">Eighteen fights, in the order that makes sense to take them. Each card shows which stage the boss belongs to, what summons it, and the drops worth fighting for.</p>
+      <a href="#parent" class="cta">Start the climb</a>
     </div>
 
-    <div class="row">
-      <div class="col-12 p-1 text-center text-white">
-        <h2>Terraria Boss Progression</h2>
-        <p>From King Slime all the way to Moon Lord</p>
-      </div>
-    </div>
+    <svg class="hills hills-back" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 140 L60 90 L110 150 L170 70 L230 140 L300 100 L360 160 L430 60 L490 130 L560 95 L640 165 L720 80 L790 140 L860 105 L940 160 L1010 70 L1080 135 L1150 100 L1230 160 L1300 85 L1370 140 L1440 110 V220 H0Z" fill="#2a0f2e" opacity=".85" />
+    </svg>
+    <svg class="hills hills-front" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 190 L80 160 L150 195 L240 150 L320 190 L420 165 L520 200 L620 160 L720 195 L830 155 L930 195 L1040 160 L1140 198 L1250 158 L1340 192 L1440 170 V220 H0Z" fill="#120a1c" />
+    </svg>
+  </header>
+
+  <div class="container-fluid p-3 p-md-4">
 
     <div class="row" id="parent">
 
@@ -250,6 +483,28 @@
       }
     ]
 
+    // Display typeface for each boss's name (design only, keyed by boss id)
+    var bossFonts = {
+      1: "'Chewy', cursive",                    // gooey slime
+      2: "'Creepster', cursive",                // eldritch eye
+      3: "'Nosifer', cursive",                  // dripping corruption
+      4: "'Butcherman', cursive",               // crimson gore
+      5: "'Lilita One', cursive",               // chunky, buzzy
+      6: "'Eater', cursive",                    // bone and dungeon
+      7: "'Uncial Antiqua', serif",             // old, frozen runes
+      8: "'Rubik Wet Paint', sans-serif",       // oozing flesh
+      9: "'Playball', cursive",                 // royal flourish
+      10: "'Orbitron', sans-serif",             // mechanical
+      11: "'Black Ops One', sans-serif",        // military machine
+      12: "'Audiowide', sans-serif",            // robotic skull
+      13: "'Henny Penny', cursive",             // overgrown jungle
+      14: "'Rye', serif",                       // carved temple
+      15: "'Pirata One', cursive",              // sea-faring pigron
+      16: "'Cinzel Decorative', serif",         // radiant empress
+      17: "'UnifrakturCook', cursive",          // cult scripture
+      18: "'Metal Mania', cursive"              // cosmic horror
+    };
+
     var parent = document.getElementById("parent");
 
     for (var i = 0; i < bosses.length; i++) {
@@ -259,19 +514,73 @@
         dropList += `<li>` + bosses[i].drops[j] + `</li>`;
       }
 
+      var font = bossFonts[bosses[i].id];
+
       parent.innerHTML += `
-        <div class="col-12 col-sm-6 col-lg-4 p-2">
-          <div class="card p-4 h-100" style="background-color: ` + bosses[i].bg + `; border-color: ` + bosses[i].border + `;">
+        <div class="col-12 col-sm-6 col-lg-4 p-2 p-md-3">
+          <div class="card p-4 h-100" style="--bg: ` + bosses[i].bg + `; --color: ` + bosses[i].color + `; --border: ` + bosses[i].border + `;">
+            <span class="boss-num" style="font-family: ` + font + `;" aria-hidden="true">` + bosses[i].id + `</span>
             <img src="` + bosses[i].image + `" class="img-fluid" alt="` + bosses[i].name + `">
-            <h5 class="fw-bold" style="color: ` + bosses[i].color + `;">` + bosses[i].id + ". " + bosses[i].name + `</h5>
-            <p class="mb-3"><span class="badge" style="background-color: ` + bosses[i].color + `; color: ` + bosses[i].bg + `;">` + bosses[i].stage + `</span></p>
-            <p class="mb-2"><strong style="color: ` + bosses[i].color + `;">Summon:</strong> ` + bosses[i].summon + `</p>
-            <strong style="color: ` + bosses[i].color + `;">Notable Drops:</strong>
-            <ul class="list-unstyled mb-0">` + dropList + `</ul>
+            <h5 style="font-family: ` + font + `;">` + bosses[i].id + ". " + bosses[i].name + `</h5>
+            <p class="mb-3"><span class="badge">` + bosses[i].stage + `</span></p>
+            <div class="info">
+              <p class="mb-2"><strong>Summon:</strong> ` + bosses[i].summon + `</p>
+              <strong>Notable Drops:</strong>
+              <ul class="list-unstyled mb-0">` + dropList + `</ul>
+            </div>
           </div>
         </div>
       `;
     }
+
+    // Hero parallax: far layers lag behind the scroll, the title drifts and fades
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var hero = document.querySelector('.hero');
+      var content = document.querySelector('.hero-content');
+      var layers = [
+        { el: document.querySelector('.hero-bg'), speed: 0.3 },
+        { el: document.querySelector('.moon'), speed: 0.5 },
+        { el: document.querySelector('.embers'), speed: 0.2 },
+        { el: document.querySelector('.hills-back'), speed: 0.12 },
+        { el: content, speed: 0.22 }
+      ];
+      var ticking = false;
+
+      function update() {
+        var y = window.scrollY;
+        var h = hero.offsetHeight;
+        if (y <= h) {
+          for (var i = 0; i < layers.length; i++) {
+            layers[i].el.style.transform = 'translate3d(0,' + (y * layers[i].speed).toFixed(1) + 'px,0)';
+          }
+          content.style.opacity = Math.max(0, 1 - y / (h * 0.7)).toFixed(2);
+        }
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    // Embers drifting up from the horizon
+    (function () {
+      var box = document.getElementById('embers');
+      for (var i = 0; i < 40; i++) {
+        var e = document.createElement('span');
+        var size = 2 + Math.random() * 3;
+        e.className = 'ember';
+        e.style.width = e.style.height = size + 'px';
+        e.style.left = Math.random() * 100 + '%';
+        e.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+        e.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+        e.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+        box.appendChild(e);
+      }
+    })();
   </script>
 
 </body>

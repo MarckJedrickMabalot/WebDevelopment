@@ -29,13 +29,11 @@ body { background: var(--ink); color: var(--text); font-family: 'Barlow', sans-s
 .btn-sdn:hover { background: var(--paper); color: var(--ink); }
 
 .terminal { background: var(--teal); border: 2px solid var(--mint); }
-.chip { background: transparent; color: var(--mint); border: 1px solid var(--mint); padding: .2rem .7rem; margin: 0 .3rem .4rem 0; font-size: .9rem; cursor: pointer; display: inline-block; }
-.chip:hover { background: var(--mint); color: var(--ink); }
 
 .dossier { background: var(--paper); color: #2a2a2a; border-bottom: 10px solid var(--paper-dk); padding: 1.5rem; }
 .dossier #name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1; margin: 0; }
-.bust-wrap { height: 340px; display: flex; align-items: flex-end; justify-content: center; }
-.bust { max-height: 100%; max-width: 100%; object-fit: contain; }
+.bust-wrap { display: flex; align-items: flex-end; justify-content: center; }
+.bust { max-height: 340px; max-width: 100%; object-fit: contain; }
 .mug { width: 100%; max-width: 260px; border: 3px solid #333; background: #bbb; }
 .trait { display: inline-block; border: 2px solid #2a2a2a; padding: .1rem .6rem; margin: 0 .4rem .4rem 0;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; }
@@ -49,6 +47,51 @@ body { background: var(--ink); color: var(--text); font-family: 'Barlow', sans-s
 .footer { color: #7fa9a1; font-size: .85rem; }
 .footer .link { color: var(--mint); }
 
+.topbar { background: var(--teal); border-bottom: 4px solid var(--amber); padding: .6rem 0; }
+.topbar-logo { font-size: 2rem; line-height: 1; color: var(--paper); text-decoration: none; }
+.topbar-logo:hover { color: var(--mint); }
+.topbar-sub { color: var(--mint); font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+
+.list-head { border-bottom: 2px solid var(--mint); padding-bottom: .8rem; margin-bottom: .5rem; scroll-margin-top: 1rem; }
+.list-title { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: .95; color: var(--paper); }
+.list-count { color: var(--mint); font-size: 1.2rem; letter-spacing: .06em; text-transform: uppercase; }
+.tab { display: inline-block; border: 1px solid var(--mint); color: var(--mint); padding: .4rem 1rem; margin-right: .4rem;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; }
+.tab:hover { background: var(--teal); color: var(--paper); }
+.tab.active { background: var(--mint); color: var(--ink); }
+
+.pagination { --bs-pagination-color: var(--mint); --bs-pagination-bg: var(--teal); --bs-pagination-border-color: var(--mint);
+  --bs-pagination-border-radius: 0; --bs-pagination-hover-color: var(--ink); --bs-pagination-hover-bg: var(--mint);
+  --bs-pagination-hover-border-color: var(--mint); --bs-pagination-focus-color: var(--ink); --bs-pagination-focus-bg: var(--mint);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(95, 216, 189, .25); --bs-pagination-padding-x: 1.1rem; }
+.pagination .page-link { cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; user-select: none; }
+.pagination .page-item:not(:first-child) .page-link { margin-left: -1px; }
+.pagination .page-info, .pagination .page-info:hover { background: var(--ink); color: var(--paper); cursor: default; }
+
+#loadingBox { margin: 1.2rem 0; }
+#loadingText { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--mint); letter-spacing: .06em;
+  text-transform: uppercase; margin-bottom: .3rem; }
+#loadingBox .progress { height: 14px; background: rgba(0, 0, 0, .35); border: 1px solid var(--mint); }
+#loadingBox .progress-bar { background-color: var(--mint); }
+
+.file-card { display: block; height: 100%; position: relative; background: var(--paper); color: #2a2a2a; text-decoration: none;
+  border-bottom: 8px solid var(--paper-dk); transition: transform .15s, border-color .15s; animation: card-in .35s ease both; }
+.file-card::before { content: ""; position: absolute; left: 0; top: -8px; width: 38%; height: 8px; background: var(--paper); }
+.file-card:hover { color: #2a2a2a; transform: translateY(-4px); border-bottom-color: var(--amber); }
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.file-photo { aspect-ratio: 1 / 1; background: #bbb; border-bottom: 3px solid #2a2a2a; display: flex; align-items: center;
+  justify-content: center; overflow: hidden; }
+.thumb { width: 100%; height: 100%; object-fit: cover; }
+.thumb.contain { object-fit: contain; }
+.no-photo { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .12em; color: #666; }
+.file-body { padding: .7rem .8rem .9rem; }
+.file-no { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .1em; color: #8a7a55; }
+.file-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.75rem; line-height: 1.05; overflow-wrap: anywhere; }
+.file-aka { font-size: .9rem; color: #555; min-height: 1.4em; overflow-wrap: anywhere; }
+.file-pill { display: inline-block; max-width: 100%; border: 2px solid #2a2a2a; padding: 0 .55rem; margin-top: .4rem; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem; }
+
 @media (max-width: 767.98px) {
   .ping { right: 10%; top: 10%; }
   .ping::before, .ping::after { animation-name: ping-sm; }
@@ -58,13 +101,15 @@ body { background: var(--ink); color: var(--text); font-family: 'Barlow', sans-s
   .ticker { font-size: .85rem; }
   .terminal { padding: 1rem !important; }
   #search .btn-sdn { padding: .5rem 1rem; }
-  #roster { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; -webkit-overflow-scrolling: touch; }
-  .chip { flex: 0 0 auto; white-space: nowrap; padding: .4rem .9rem; }
   .dossier { padding: 1rem; }
   .dossier #name { font-size: 2.4rem; }
-  .bust-wrap { height: 240px; }
+  .bust { max-height: 240px; }
   .mug { display: block; max-width: 170px; margin: 0 auto 1rem; }
   .info .value { overflow-wrap: anywhere; }
+  .file-name { font-size: 1.4rem; }
+  .file-body { padding: .6rem .6rem .8rem; }
+  .tab { padding: .35rem .8rem; }
+  .topbar-sub { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
