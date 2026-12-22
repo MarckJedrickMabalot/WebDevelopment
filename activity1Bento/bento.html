@@ -5,216 +5,356 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terraria Loadout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <style>
-    body {
-      background-color: #141a47;
+    :root {
+      --base: #141a47;
+      --base-deep: #0d1233;
+      --sun: #ffd23f;
+      --grass: #4fd18b;
+      --leaf: #3fa83a;
+      --leaf-light: #7ddc55;
+      --outline: #14230f;
+      --ink: #f4f1ff;
     }
 
-    .logo img {
-      max-width: 100%;
-      height: 140px;
-      object-fit: contain;
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--base);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
+
+    h1, h2, .card-label { font-family: "Pixelify Sans", "Courier New", monospace; }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.5rem, 6vh, 4rem) 1.25rem clamp(3rem, 9vh, 6rem);
+      text-align: center;
+      isolation: isolate;
+      background:
+        url("assets/images/hero-bg.png") center / cover no-repeat,
+        linear-gradient(180deg, #5b72f5 0%, #bcd0ff 40%, #2f6f3a 55%, #74b0ac 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 30%;
+      background: linear-gradient(180deg, transparent, var(--base));
+      z-index: -1;
+    }
+
+    .hero-logo {
+      width: min(520px, 86vw);
+      height: auto;
+      filter: drop-shadow(0 6px 0 rgba(20, 35, 15, .35));
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 1rem 0 0;
+      color: #fff;
+      -webkit-text-stroke: 8px var(--outline);
+      paint-order: stroke fill;
+      text-shadow: 0 6px 0 rgba(20, 35, 15, .5);
+    }
+
+    .hero-panel {
+      max-width: 34rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+      background: rgba(35, 48, 120, .88);
+      border: 3px solid var(--outline);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 3px #6f86e8, 0 8px 0 rgba(20, 35, 15, .3);
+    }
+
+    .hero-panel p {
+      font-size: 1.1rem;
+      margin: 0 0 1.25rem;
+      text-wrap: balance;
+    }
+
+    .cta {
+      display: inline-block;
+      font-family: "Pixelify Sans", monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--leaf);
+      border: 3px solid var(--outline);
+      border-radius: 6px;
+      box-shadow: inset 0 5px 0 var(--leaf-light), 0 6px 0 #6b432a;
+      text-shadow: 0 2px 0 var(--outline);
+      padding: .7rem 1.8rem;
+      text-decoration: none;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .cta:hover { color: var(--sun); transform: translateY(2px); box-shadow: inset 0 5px 0 var(--leaf-light), 0 4px 0 #6b432a; }
+    .cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+    .loadout { background: linear-gradient(180deg, var(--base) 0%, var(--base-deep) 100%); }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin: 0 0 1rem;
+      padding-left: .9rem;
+      border-left: 6px solid var(--accent);
+      text-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .weapons { --accent: var(--sun); --accent-glow: rgba(255, 176, 46, .45); --card-top: #3a3f9c; --card-bot: #262c78; }
+    .equip   { --accent: var(--grass); --accent-glow: rgba(79, 209, 139, .4); --card-top: #1f6b53; --card-bot: #134536; }
 
     .card {
       min-height: 100px;
-      background-color: #4c5cb0;
-      border: 2px solid #2a3480;
-      color: white;
+      background: linear-gradient(180deg, var(--card-top), var(--card-bot));
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      color: var(--ink);
       text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .35), inset 0 0 40px rgba(0, 0, 0, .25);
+      transition: transform .15s, box-shadow .15s;
     }
 
-    .equip .card {
-      background-color: #2e5e3e;
-      border-color: #1b3a27;
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, var(--accent-glow), transparent 62%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, .35), 0 0 28px var(--accent-glow), inset 0 0 40px rgba(0, 0, 0, .25);
     }
 
     .card img {
+      position: relative;
       width: 100%;
       height: 150px;
       object-fit: contain;
       flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5));
     }
 
-    .card.tall {
-      justify-content: center;
+    .card-label {
+      position: relative;
+      font-size: 1.05rem;
+      padding: .25rem 0 .1rem;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
     }
 
-    .card.tall img {
-      height: 220px;
+    .card.tall { justify-content: center; }
+    .card.tall img { height: 220px; }
+
+    .card.featured {
+      border-width: 3px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .35), 0 0 36px var(--accent-glow), inset 0 0 40px rgba(0, 0, 0, .25);
     }
+    .card.featured .card-label { font-size: 1.5rem; color: var(--sun); }
 
     @media (min-width: 768px) {
-      .card.tall {
-        height: 100%;
-      }
+      .card.tall { height: 100%; }
+      .card.tall img { height: 300px; }
+    }
 
-      .card.tall img {
-        height: 300px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .cta { transition: none; }
     }
   </style>
 </head>
 
 <body>
-  <div class="container-fluid p-3">
 
-    <div class="row">
-      <div class="col-12 p-1 logo text-center">
-        <img src="assets/images/terraria-logo.webp" class="img-fluid" alt="Terraria">
-      </div>
+  <header class="hero">
+    <div>
+      <img src="assets/images/terraria-logo.webp" class="hero-logo" alt="Terraria">
+      <h1>My endgame loadout</h1>
     </div>
 
-    <div class="row">
+    <div class="hero-panel">
+      <p>Every weapon, armor piece and accessory I carry into the final fights.</p>
+      <a href="#loadout" class="cta">See the loadout</a>
+    </div>
+  </header>
 
-      <div class="col-12 col-md-8">
+  <main class="loadout" id="loadout">
+    <div class="container-fluid p-3 p-md-4">
+
+      <section class="weapons mb-4">
+        <h2 class="section-title">Weapons</h2>
+
         <div class="row">
-          <div class="col-12 col-md-6 p-1">
+          <div class="col-12 col-md-8">
+            <div class="row">
+              <div class="col-12 col-md-6 p-1">
+                <div class="card p-1 tall featured">
+                  <img src="assets/images/zenith.webp" class="img-fluid" alt="Zenith">
+                  <span class="card-label">Zenith</span>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="row">
+                  <div class="col-6 p-1">
+                    <div class="card p-1 h-100">
+                      <img src="assets/images/terra-blade.webp" class="img-fluid" alt="Terra Blade">
+                      <span class="card-label">Terra Blade</span>
+                    </div>
+                  </div>
+                  <div class="col-6 p-1">
+                    <div class="card p-1 h-100">
+                      <img src="assets/images/meowmere.webp" class="img-fluid" alt="Meowmere">
+                      <span class="card-label">Meowmere</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-6 p-1">
+                    <div class="card p-1 h-100">
+                      <img src="assets/images/nights-edge.jpg" class="img-fluid" alt="Night's Edge">
+                      <span class="card-label">Night's Edge</span>
+                    </div>
+                  </div>
+                  <div class="col-6 p-1">
+                    <div class="card p-1 h-100">
+                      <img src="assets/images/star-wrath.png" class="img-fluid" alt="Star Wrath">
+                      <span class="card-label">Star Wrath</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/copper-shortsword.png" class="img-fluid" alt="Copper Shortsword">
+                  <span class="card-label">Copper Shortsword</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/muramasa.webp" class="img-fluid" alt="Muramasa">
+                  <span class="card-label">Muramasa</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/starfurry.webp" class="img-fluid" alt="Starfury">
+                  <span class="card-label">Starfury</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4 p-1 equip">
             <div class="card p-1 tall">
-              <img src="assets/images/zenith.webp" class="img-fluid" alt="Zenith">
-              Zenith
-            </div>
-          </div>
-          <div class="col-12 col-md-6">
-            <div class="row">
-              <div class="col-6 p-1">
-                <div class="card p-1 h-100">
-                  <img src="assets/images/terra-blade.webp" class="img-fluid" alt="Terra Blade">
-                  Terra Blade
-                </div>
-              </div>
-              <div class="col-6 p-1">
-                <div class="card p-1 h-100">
-                  <img src="assets/images/meowmere.webp" class="img-fluid" alt="Meowmere">
-                  Meowmere
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-6 p-1">
-                <div class="card p-1 h-100">
-                  <img src="assets/images/nights-edge.jpg" class="img-fluid" alt="Night's Edge">
-                  Night's Edge
-                </div>
-              </div>
-              <div class="col-6 p-1">
-                <div class="card p-1 h-100">
-                  <img src="assets/images/star-wrath.png" class="img-fluid" alt="Star Wrath">
-                  Star Wrath
-                </div>
-              </div>
+              <img src="assets/images/solar-armor.png" class="img-fluid" alt="Solar Armor">
+              <span class="card-label">Solar Armor</span>
             </div>
           </div>
         </div>
-        <div class="row">
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/copper-shortsword.png" class="img-fluid" alt="Copper Shortsword">
-              Copper Shortsword
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/muramasa.webp" class="img-fluid" alt="Muramasa">
-              Muramasa
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/starfurry.webp" class="img-fluid" alt="Starfury">
-              Starfury
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <!-- Solar armor -->
-      <div class="col-12 col-md-4 p-1 equip">
-        <div class="card p-1 tall">
-          <img src="assets/images/solar-armor.png" class="img-fluid" alt="Solar Armor">
-          Solar Armor
+      <section class="equip">
+        <h2 class="section-title">Armor and accessories</h2>
+
+        <div class="row">
+          <div class="col-12 col-md-3 p-1">
+            <div class="card p-1 tall">
+              <img src="assets/images/witchs-broom.webp" class="img-fluid" alt="Witch's Broom">
+              <span class="card-label">Witch's Broom</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-9">
+            <div class="row">
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/fire-gauntlet.webp" class="img-fluid" alt="Fire Gauntlet">
+                  <span class="card-label">Fire Gauntlet</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/berserkers-glove.png" class="img-fluid" alt="Berserker's Glove">
+                  <span class="card-label">Berserker's Glove</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/celestial-shell.webp" class="img-fluid" alt="Celestial Shell">
+                  <span class="card-label">Celestial Shell</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/destroyer-emblem.png" class="img-fluid" alt="Destroyer Emblem">
+                  <span class="card-label">Destroyer Emblem</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/mechanical_glove.png" class="img-fluid" alt="Mechanical Glove">
+                  <span class="card-label">Mechanical Glove</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/soaring-insignia.png" class="img-fluid" alt="Soaring Insignia">
+                  <span class="card-label">Soaring Insignia</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/master-ninja-gear.webp" class="img-fluid" alt="Master Ninja Gear">
+                  <span class="card-label">Master Ninja Gear</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/frozen-shield.png" class="img-fluid" alt="Frozen Shield">
+                  <span class="card-label">Frozen Shield</span>
+                </div>
+              </div>
+              <div class="col-4 p-1">
+                <div class="card p-1 h-100">
+                  <img src="assets/images/solar-wings.webp" class="img-fluid" alt="Solar Wings">
+                  <span class="card-label">Solar Wings</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
     </div>
+  </main>
 
-    <div class="row equip">
-
-      <!-- Broom mount -->
-      <div class="col-12 col-md-3 p-1">
-        <div class="card p-1 tall">
-          <img src="assets/images/witchs-broom.webp" class="img-fluid" alt="Witch's Broom">
-          Witch's Broom
-        </div>
-      </div>
-
-      <div class="col-12 col-md-9">
-        <div class="row">
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/fire-gauntlet.webp" class="img-fluid" alt="Fire Gauntlet">
-              Fire Gauntlet
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/berserkers-glove.png" class="img-fluid" alt="Berserker's Glove">
-              Berserker's Glove
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/celestial-shell.webp" class="img-fluid" alt="Celestial Shell">
-              Celestial Shell
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/destroyer-emblem.png" class="img-fluid" alt="Destroyer Emblem">
-              Destroyer Emblem
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/mechanical_glove.png" class="img-fluid" alt="Mechanical Glove">
-              Mechanical Glove
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/soaring-insignia.png" class="img-fluid" alt="Soaring Insignia">
-              Soaring Insignia
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/master-ninja-gear.webp" class="img-fluid" alt="Master Ninja Gear">
-              Master Ninja Gear
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/frozen-shield.png" class="img-fluid" alt="Frozen Shield">
-              Frozen Shield
-            </div>
-          </div>
-          <div class="col-4 p-1">
-            <div class="card p-1 h-100">
-              <img src="assets/images/solar-wings.webp" class="img-fluid" alt="Solar Wings">
-              Solar Wings
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
